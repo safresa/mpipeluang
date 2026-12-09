@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probability Quest: The Lucky Mission</title>
+<meta name="claude:search" content="Game belajar matematika interaktif tentang peluang untuk siswa kelas XII SMA, dengan lima level: dua dadu, kotak bola, roda putar, kartu remi, dan soal HOTS. Siswa melempar dadu, mengambil bola, memutar roda, menarik kartu, lalu menjawab soal dengan pembahasan langkah demi langkah. Tampilan petualangan berwarna biru, ungu, dan emas. Mirip kuis atau game edukasi probabilitas.">
+<style>
+:root{--b1:#16185c;--b2:#4b1d96;--gold:#ffd23f;--card:rgba(255,255,255,.13);--tx:#fff;--ok:#27c36b;--no:#ff4d6d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--b1:#2c4bd0;--b2:#7b3fd6}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;color:var(--tx);background:radial-gradient(circle at 15% 10%,#ffd23f33 0,transparent 25%),radial-gradient(circle at 85% 80%,#3b82f655 0,transparent 30%),linear-gradient(160deg,var(--b1),var(--b2));background-attachment:fixed}
+h1,h2,h3{font-family:Georgia,"Palatino Linotype",serif;margin:.3em 0}
+.w{max-width:760px;margin:auto;padding:14px}
+.s{display:none}.s.on{display:block}
+.card{background:var(--card);border:2px solid #ffffff33;border-radius:22px;padding:16px;margin:12px 0;backdrop-filter:blur(6px)}
+.hero{text-align:center;padding:24px 8px}
+.hero h1{font-size:clamp(2rem,8vw,3.4rem);color:var(--gold);text-shadow:0 4px 0 #0005;line-height:1.05}
+.hero .sub{font-size:1.1rem;opacity:.95}
+.mascot{font-size:4.5rem;animation:bob 2s ease-in-out infinite;display:inline-block}
+@keyframes bob{50%{transform:translateY(-12px) rotate(6deg)}}
+.btn{background:linear-gradient(#ffe27a,#ffb800);color:#3a2300;border:0;border-radius:16px;padding:12px 20px;font:700 1rem inherit;font-family:inherit;cursor:pointer;box-shadow:0 5px 0 #a87400;margin:6px 4px;transition:transform .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a87400}
+.btn.alt{background:linear-gradient(#8ab4ff,#4f7df0);color:#fff;box-shadow:0 5px 0 #2a3f9c}
+.btn:disabled{filter:grayscale(.8);opacity:.6;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #fff}
+ul.t{text-align:left;padding-left:20px;line-height:1.5}
+.hud{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-weight:700}
+.hud span{background:#0004;border-radius:99px;padding:4px 12px}
+.lv{display:flex;gap:12px;align-items:center;background:var(--card);border:2px solid var(--gold);border-radius:20px;padding:12px;margin:10px 0}
+.lv.lock{border-color:#fff5;opacity:.7}.lv div:nth-child(2){flex:1}.lv .ic{font-size:2.4rem;flex:none}
+.pbar{height:12px;background:#0004;border-radius:9px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#ff9f1c);transition:width .4s}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:14px;border:2px solid #fff6;background:#ffffff1f;color:inherit;font:600 1.05rem inherit;font-family:inherit;cursor:pointer}
+.opt:hover{background:#ffffff38}.opt.ok{background:var(--ok);border-color:#fff}.opt.no{background:var(--no);border-color:#fff}
+.fb{display:none;margin-top:10px;padding:12px;border-radius:14px;background:#0005;line-height:1.55}.fb.on{display:block;animation:pop .3s}
+@keyframes pop{from{transform:scale(.95);opacity:0}}
+.sim{text-align:center}.dice span{font-size:4.2rem;margin:0 8px;display:inline-block}
+table{border-collapse:collapse;margin:8px auto;font-size:.8rem}td,th{border:1px solid #fff5;width:30px;height:26px}td.hit{background:var(--gold);color:#222;font-weight:700}
+#box{font-size:1.5rem;letter-spacing:2px;line-height:1.6;background:#0004;border:3px dashed var(--gold);border-radius:16px;padding:8px}
+#got{font-size:3rem;min-height:3.4rem}
+.wrap{position:relative;width:min(300px,86vw);margin:auto}.wrap canvas{width:100%;border-radius:50%;border:6px solid var(--gold);transition:transform 3s cubic-bezier(.15,.7,.1,1);background:#fff}
+.ptr{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:2rem;z-index:2;color:var(--gold)}
+.pc{display:inline-block;background:#fff;color:#111;border-radius:10px;padding:14px 18px;font:700 2rem Georgia,serif;min-width:70px;box-shadow:0 4px 0 #0006;animation:pop .3s}
+.big{font-size:3rem;margin:0}.modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}.modal>div{background:linear-gradient(160deg,#2a2d94,#5a2aa8);border:3px solid var(--gold);border-radius:24px;padding:20px;max-width:480px;max-height:90vh;overflow:auto;text-align:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid2 div{background:#0004;border-radius:14px;padding:10px}.grid2 b{display:block;font-size:1.7rem;color:var(--gold)}
+#mute{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;border-radius:50%;width:44px;height:44px;border:2px solid var(--gold);background:#0006;font-size:1.2rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<button id="mute" aria-label="Suara" onclick="mute=!mute;this.textContent=mute?'🔇':'🔊'">🔊</button>
+<div class="w">
+<section id="intro" class="s on"><div class="hero"><div class="mascot">🧙‍♂️🎲</div>
+<h1>Probability Quest: The Lucky Mission</h1>
+<p class="sub">Jelajahi lima dunia peluang. Lempar dadu, ambil bola, putar roda, tarik kartu, lalu pecahkan misi keberuntungan!</p></div>
+<div class="card"><h3>🎯 Tujuan Pembelajaran</h3><ul class="t"><li>Menentukan ruang sampel dan titik sampel</li><li>Menghitung peluang kejadian, komplemen, dan frekuensi harapan</li><li>Menyelesaikan peluang kejadian majemuk: saling lepas, saling bebas, gabungan, dan irisan</li><li>Menghitung peluang bersyarat, dengan dan tanpa pengembalian</li></ul></div>
+<div style="text-align:center"><button class="btn" onclick="map()">▶ Mulai Petualangan</button><button class="btn alt" onclick="help()">📖 Petunjuk</button></div></section>
+
+<section id="map" class="s"><h2 style="text-align:center">🗺️ Peta Misi</h2><div class="hud"></div><div id="mp"></div>
+<div style="text-align:center"><button class="btn alt" onclick="show('intro')">🏠 Beranda</button><button class="btn alt" onclick="help()">📖 Petunjuk</button></div></section>
+
+<section id="play" class="s"><div class="hud"></div><h2 id="pt" style="text-align:center"></h2>
+<div class="card sim" id="sim"></div>
+<div class="card"><div style="display:flex;justify-content:space-between"><b id="qn"></b><button class="btn alt" style="padding:4px 12px;margin:0" onclick="map()">🗺️ Peta</button></div>
+<div class="pbar"><i id="pb"></i></div><h3 id="qt" style="font-family:inherit;line-height:1.45"></h3><div id="ops"></div><div class="fb" id="fb"></div></div></section>
+
+<section id="result" class="s"><div class="hero"><div class="mascot">🏆</div><h1>Hasil Misi</h1></div>
+<div class="card" style="text-align:center"><h2 id="pred" style="color:var(--gold)"></h2><p class="big" id="rs"></p>
+<div class="grid2"><div><b id="rr"></b>Benar ✅</div><div><b id="rw"></b>Salah ❌</div><div><b id="rp"></b>Keberhasilan</div><div><b id="rc"></b>Koin 🪙</div></div>
+<p id="rst" style="font-size:1.6rem"></p><p id="rm" style="line-height:1.5"></p></div>
+<div style="text-align:center"><button class="btn" onclick="reset();map()">🔁 Main Lagi</button><button class="btn alt" onclick="reset();show('intro')">🏠 Beranda</button></div></section>
+</div>
+<div class="modal" id="md"><div id="mc"></div></div>
+
+<script>
+const $=q=>document.querySelector(q);let mute=false,ac,S,lv=0,qi=0,lr=0,cur,locked=false;
+function snd(f,d=.15,t='sine'){if(mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+const sOk=()=>{snd(660);setTimeout(()=>snd(880),120)},sNo=()=>snd(180,.3,'sawtooth');
+function show(id){document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id==id));scrollTo(0,0);snd(500,.08)}
+function modal(h){$('#mc').innerHTML=h;$('#md').classList.add('on')}function closeM(){$('#md').classList.remove('on')}
+function reset(){S={sc:0,r:0,w:0,coin:0,done:[0,0,0,0,0],st:[0,0,0,0,0]}}reset();
+function help(){modal(`<h2>📖 Petunjuk</h2><ul class="t"><li>Pilih level pada Peta Misi. Level terbuka berurutan.</li><li>Gunakan simulasi di bagian atas untuk bereksperimen, lalu jawab soal di bawahnya.</li><li>Jawaban benar: <b>+10 poin</b> dan <b>+5 koin</b>. Jawaban salah tetap mendapat pembahasan langkah demi langkah.</li><li>Akhir level: 3 bintang (benar ≥ 80%), 2 bintang (≥ 50%), 1 bintang (lainnya), plus bonus koin.</li><li>Selesaikan 5 level untuk mendapat piala dan predikat akhir.</li></ul><button class="btn" onclick="closeM()">Mengerti!</button>`)}
+function hud(){const s=S.st.reduce((a,b)=>a+b,0);document.querySelectorAll('.hud').forEach(h=>h.innerHTML=`<span>⭐ ${s}/15</span><span>🪙 ${S.coin}</span><span>🏆 ${S.sc} poin</span>`)}
+function map(){show('map');$('#mp').innerHTML=L.map((l,i)=>{const open=i==0||S.done[i-1],d=S.done[i];return `<div class="lv ${open?'':'lock'}"><div class="ic">${l.ic}</div><div><b>${l.n}</b><br><small>${l.d}</small><div>${'⭐'.repeat(S.st[i])}${'☆'.repeat(3-S.st[i])}</div></div><button class="btn" ${open&&!d?'':'disabled'} onclick="play(${i})">${d?'Selesai ✓':open?'Main':'🔒'}</button></div>`}).join('');hud()}
+function play(i){lv=i;qi=0;lr=0;$('#pt').textContent=L[i].ic+' '+L[i].n;$('#sim').innerHTML=L[i].sim;L[i].init();ask();show('play');hud()}
+function ask(){const q=L[lv].q[qi];locked=false;$('#pb').style.width=(qi/L[lv].q.length*100)+'%';$('#qn').textContent=`Soal ${qi+1} dari ${L[lv].q.length}`;
+cur=q[1].map((t,i)=>({t,c:i==q[2]})).sort(()=>Math.random()-.5);$('#qt').innerHTML=q[0];
+$('#ops').innerHTML=cur.map((o,i)=>`<button class="opt" onclick="pick(${i})">${'ABCD'[i]}. ${o.t}</button>`).join('');$('#fb').className='fb';$('#fb').innerHTML=''}
+function pick(i){if(locked)return;locked=true;const q=L[lv].q[qi],c=cur[i].c;
+document.querySelectorAll('.opt').forEach((b,j)=>{if(cur[j].c)b.classList.add('ok');else if(j==i)b.classList.add('no')});
+if(c){S.sc+=10;S.r++;S.coin+=5;lr++;sOk()}else{S.w++;sNo()}
+$('#fb').innerHTML=`<b>${c?'✅ Benar! +10 poin, +5 koin':'❌ Belum tepat. Simak pembahasannya:'}</b><br><b>Pembahasan:</b><br>${q[3]}<br><div style="text-align:center"><button class="btn" onclick="next()">Lanjut ▶</button></div>`;
+$('#fb').className='fb on';hud();$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function next(){qi++;qi<L[lv].q.length?ask():endLv()}
+function endLv(){const n=L[lv].q.length,r=lr/n,st=r>=.8?3:r>=.5?2:1;S.st[lv]=st;S.done[lv]=1;S.coin+=st*10;$('#pb').style.width='100%';hud();sOk();
+modal(`<h2>🎉 ${L[lv].n} selesai!</h2><p style="font-size:2.4rem;margin:4px">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</p><p>Benar ${lr} dari ${n} soal.<br>Bonus ${st*10} koin 🪙</p><button class="btn" onclick="closeM();${lv==4?'res()':'map()'}">${lv==4?'🏆 Lihat Hasil':'🗺️ Ke Peta Misi'}</button>`)}
+function res(){const t=S.r+S.w,p=Math.round(S.r/t*100);let pr,m;
+if(p>=90){pr='🏆 Probability Champion';m='Luar biasa! Penalaran peluangmu sangat tajam. Terus asah, kamu siap menghadapi soal UTBK.'}
+else if(p>=75){pr='🥇 Pakar Peluang';m='Hebat! Tinggal sedikit lagi menuju sempurna. Ulangi soal yang salah dan baca pembahasannya.'}
+else if(p>=60){pr='🥈 Petualang Handal';m='Bagus, fondasimu sudah kuat. Latih lagi peluang bersyarat dan kombinasi supaya makin mantap.'}
+else{pr='🥉 Pemula Pemberani';m='Jangan menyerah! Setiap kesalahan adalah petunjuk. Mainkan lagi dan pelajari pembahasannya.'}
+$('#pred').textContent=pr;$('#rs').textContent=S.sc+' / '+t*10;$('#rr').textContent=S.r;$('#rw').textContent=S.w;$('#rp').textContent=p+'%';$('#rc').textContent=S.coin;
+$('#rst').textContent='⭐ '+S.st.reduce((a,b)=>a+b,0)+'/15 · Piala Misi Lengkap 🏆';$('#rm').textContent=m;show('result')}
+
+const L=[
+{n:'Level 1: Dice Master',ic:'🎲',d:'Dua dadu: ruang sampel dan peluang',sim:`<p>Lempar dua dadu dan lihat titik sampelnya pada tabel jumlah (n(S) = 36).</p><div class="dice"><span id="d1">⚀</span><span id="d2">⚀</span></div><button class="btn" id="roll">🎲 Lempar Dadu</button><p id="inf">Coba lempar beberapa kali.</p><div id="grid"></div>`,
+init(){const tl=Array(13).fill(0);let n=0,h='<table><tr><th>+</th>'+[1,2,3,4,5,6].map(x=>`<th>${x}</th>`).join('')+'</tr>';
+for(let a=1;a<=6;a++){h+=`<tr><th>${a}</th>`;for(let b=1;b<=6;b++)h+=`<td id="c${a}${b}">${a+b}</td>`;h+='</tr>'}$('#grid').innerHTML=h+'</table>';
+$('#roll').onclick=()=>{let t=0;const F='⚀⚁⚂⚃⚄⚅',iv=setInterval(()=>{$('#d1').textContent=F[Math.random()*6|0];$('#d2').textContent=F[Math.random()*6|0];snd(300+t*25,.05);
+if(++t>8){clearInterval(iv);const a=1+(Math.random()*6|0),b=1+(Math.random()*6|0);$('#d1').textContent=F[a-1];$('#d2').textContent=F[b-1];
+document.querySelectorAll('td.hit').forEach(e=>e.classList.remove('hit'));$('#c'+a+b).classList.add('hit');n++;tl[a+b]++;
+$('#inf').innerHTML=`Mata (${a}, ${b}), jumlah ${a+b}. Lemparan: ${n}. Jumlah 7 muncul ${tl[7]}× (frekuensi relatif ${(tl[7]/n).toFixed(2)}; teori 6/36 ≈ 0,17)`}},70)}},
+q:[['Dua dadu dilempar bersama. Banyak titik sampel kejadian A: <i>kedua mata dadu berbeda dan jumlahnya genap</i> adalah …',['9','12','15','18'],1,'Jumlah genap berarti kedua mata sama-sama ganjil atau sama-sama genap: 3×3 + 3×3 = 18 titik.<br>Kurangi pasangan kembar (1,1), (2,2), …, (6,6) = 6 titik.<br>n(A) = 18 − 6 = <b>12</b>.'],
+['Dua dadu dilempar sekali. Peluang jumlah mata dadu berupa bilangan prima adalah …',['1/3','5/12','7/18','1/2'],1,'n(S) = 36.<br>Jumlah 2 (1 cara), 3 (2 cara), 5 (4 cara), 7 (6 cara), 11 (2 cara) = 15 titik.<br>P = 15/36 = <b>5/12</b>.'],
+['Dua dadu dilempar. Peluang muncul jumlah 8 <i>atau</i> selisih kedua mata dadu 3 adalah …',['5/36','1/3','11/36','1/4'],2,'Jumlah 8: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 titik.<br>Selisih 3: (1,4), (2,5), (3,6), (4,1), (5,2), (6,3) = 6 titik.<br>Irisan kosong, sebab jumlah genap tidak mungkin berselisih ganjil.<br>P(A∪B) = 5/36 + 6/36 − 0 = <b>11/36</b>.'],
+['Dua dadu dilempar 180 kali. Frekuensi harapan muncul jumlah mata 7 atau 11 adalah …',['30','36','40','45'],2,'Jumlah 7: 6 titik, jumlah 11: 2 titik (saling lepas).<br>P = 8/36 = 2/9.<br>Fh = P × n = 2/9 × 180 = <b>40</b>.']]},
+
+{n:'Level 2: Mystery Box',ic:'📦',d:'Pengambilan bola, komplemen, kombinasi',sim:`<p>Kotak berisi 5 bola merah, 4 biru, 3 hijau (12 bola).</p><div id="box"></div><div id="got">❔</div><button class="btn" id="draw">🤚 Ambil Bola</button><p id="inf">Bola dikembalikan setiap kali diambil.</p>`,
+init(){const B=['🔴','🔴','🔴','🔴','🔴','🔵','🔵','🔵','🔵','🟢','🟢','🟢'],c={};let n=0;$('#box').textContent=B.join(' ');
+$('#draw').onclick=()=>{const x=B[Math.random()*12|0];c[x]=(c[x]||0)+1;n++;snd(500,.1);$('#got').textContent=x;$('#inf').innerHTML=`Pengambilan: ${n}<br>🔴 ${c['🔴']||0} · 🔵 ${c['🔵']||0} · 🟢 ${c['🟢']||0}`}},
+q:[['Kotak berisi 5 bola merah, 4 biru, 3 hijau. Satu bola diambil acak. Peluang bola yang terambil <i>bukan</i> biru adalah …',['1/3','5/12','2/3','3/4'],2,'P(biru) = 4/12 = 1/3.<br>Komplemen: P(bukan biru) = 1 − 1/3 = <b>2/3</b>.'],
+['Dari kotak yang sama, 3 bola diambil sekaligus. Peluang ketiganya berbeda warna adalah …',['3/11','1/4','5/22','2/9'],0,'n(S) = C(12,3) = 220.<br>Satu bola tiap warna: 5 × 4 × 3 = 60.<br>P = 60/220 = <b>3/11</b>.'],
+['Dua bola diambil sekaligus. Peluang keduanya berwarna sama adalah …',['19/66','1/3','17/66','5/11'],0,'n(S) = C(12,2) = 66.<br>Merah C(5,2) = 10, biru C(4,2) = 6, hijau C(3,2) = 3. Total 19.<br>P = <b>19/66</b>.'],
+['Dua bola diambil sekaligus. Peluang paling sedikit satu bola merah adalah …',['5/12','15/22','7/11','35/66'],1,'Gunakan komplemen: tidak ada merah berarti 2 bola dari 7 non-merah, C(7,2) = 21.<br>P = 1 − 21/66 = 45/66 = <b>15/22</b>.']]},
+
+{n:'Level 3: Probability Spinner',ic:'🎡',d:'Kejadian majemuk, gabungan, irisan',sim:`<p>Roda 12 sektor bernomor 1 sampai 12. Putar dan amati hasilnya.</p><div class="wrap"><div class="ptr">▼</div><canvas id="wh" width="300" height="300"></canvas></div><button class="btn" id="spin">🎡 Putar!</button><p id="inf">Belum diputar.</p>`,
+init(){const cv=$('#wh'),x=cv.getContext('2d'),C=['#3b82f6','#8b5cf6','#ffd23f','#ec4899'];
+for(let i=0;i<12;i++){x.beginPath();x.moveTo(150,150);x.arc(150,150,150,-Math.PI/2+i*Math.PI/6,-Math.PI/2+(i+1)*Math.PI/6);x.fillStyle=C[i%4];x.fill();x.save();x.translate(150,150);x.rotate(i*Math.PI/6+Math.PI/12);x.fillStyle=i%4==2?'#222':'#fff';x.font='bold 24px sans-serif';x.textAlign='center';x.fillText(i+1,0,-110);x.restore()}
+let rot=0,busy=0,h=[];$('#spin').onclick=()=>{if(busy)return;busy=1;rot+=1440+Math.random()*360;cv.style.transform=`rotate(${rot}deg)`;const t=setInterval(()=>snd(200+Math.random()*250,.04),140);
+setTimeout(()=>{clearInterval(t);const n=Math.floor(((360-rot%360)%360)/30)+1;h.push(n);sOk();$('#inf').innerHTML=`Hasil: <b>${n}</b><br>Riwayat: ${h.slice(-8).join(', ')}`;busy=0},3100)}},
+q:[['Roda 12 sektor bernomor 1 sampai 12. A: bilangan genap, B: kelipatan 3. Nilai P(A∪B) adalah …',['1/2','7/12','2/3','3/4'],2,'A = {2,4,…,12}, n(A) = 6. B = {3,6,9,12}, n(B) = 4. A∩B = {6,12}, n(A∩B) = 2.<br>P(A∪B) = 6/12 + 4/12 − 2/12 = 8/12 = <b>2/3</b>.'],
+['Peluang roda berhenti pada bilangan ganjil <i>atau</i> kelipatan 4 adalah …',['1/2','2/3','3/4','5/6'],2,'Ganjil: 6 bilangan. Kelipatan 4: {4,8,12} = 3 bilangan.<br>Tidak ada irisan, jadi kejadian saling lepas.<br>P = 6/12 + 3/12 = 9/12 = <b>3/4</b>.'],
+['Roda diputar dua kali. Peluang putaran pertama bilangan prima dan putaran kedua kelipatan 3 adalah …',['5/36','1/9','1/6','5/48'],0,'Prima {2,3,5,7,11}: P₁ = 5/12. Kelipatan 3: P₂ = 4/12.<br>Dua putaran saling bebas: P = 5/12 × 4/12 = 20/144 = <b>5/36</b>.'],
+['Roda diputar tiga kali. Peluang tepat dua kali muncul bilangan genap adalah …',['1/4','3/8','1/2','5/8'],1,'P(genap) = 1/2. Pola binomial: C(3,2) × (1/2)² × (1/2)¹ = 3 × 1/8 = <b>3/8</b>.']]},
+
+{n:'Level 4: Card Strategy',ic:'🃏',d:'Kartu remi, bersyarat, dengan/tanpa pengembalian',sim:`<p>Dek 52 kartu remi. Atur apakah kartu dikembalikan.</p><label><input type="checkbox" id="wr"> Dengan pengembalian</label><div id="cd" style="margin:10px;min-height:76px"></div><button class="btn" id="draw">🃏 Ambil Kartu</button><button class="btn alt" id="shuf">🔀 Kocok Ulang</button><p id="inf"></p>`,
+init(){const R=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];let D,h;const fresh=()=>{D=[];h=[];'♠♥♦♣'.split('').forEach(s=>R.forEach(r=>D.push([r,s])));$('#cd').innerHTML='🂠';$('#inf').textContent='Dek lengkap: 52 kartu.'};fresh();
+$('#shuf').onclick=fresh;$('#draw').onclick=()=>{if(!D.length)return fresh();const i=Math.random()*D.length|0,c=D[i];if(!$('#wr').checked)D.splice(i,1);h.push(c[0]+c[1]);snd(420,.08);
+$('#cd').innerHTML=`<span class="pc" style="color:${'♥♦'.includes(c[1])?'#d90429':'#111'}">${c[0]}${c[1]}</span>`;$('#inf').innerHTML=`Sisa kartu: ${D.length}<br>Riwayat: ${h.slice(-6).join('  ')}`}},
+q:[['Dua kartu diambil dari 52 kartu remi <b>dengan pengembalian</b>. Peluang kartu pertama As dan kartu kedua King adalah …',['1/169','1/221','4/663','1/52'],0,'Dengan pengembalian, kedua pengambilan saling bebas.<br>P = 4/52 × 4/52 = 1/13 × 1/13 = <b>1/169</b>.'],
+['Dua kartu diambil <b>tanpa pengembalian</b>. Peluang keduanya As adalah …',['1/169','1/221','1/26','2/51'],1,'P(As₁) = 4/52. Setelah satu As terambil, tersisa 3 As dari 51 kartu.<br>P = 4/52 × 3/51 = 12/2652 = <b>1/221</b>.'],
+['Dua kartu diambil tanpa pengembalian. Diketahui kartu pertama As Hati, peluang kartu kedua berupa kartu Hati adalah …',['1/4','13/51','4/17','12/52'],2,'Peluang bersyarat: sisa 51 kartu, dan kartu Hati tinggal 12.<br>P(Hati₂ | As Hati₁) = 12/51 = <b>4/17</b>.'],
+['Dua kartu diambil tanpa pengembalian. Diketahui kartu pertama bergambar (J, Q, atau K), peluang kartu kedua adalah King adalah …',['1/13','11/153','4/51','12/221'],1,'A: kartu pertama bergambar, P(A) = 12/52. B: kartu kedua King.<br>P(A∩B): pertama King lalu King = 4/52 × 3/51, atau pertama J/Q lalu King = 8/52 × 4/51. Jumlahnya = (12 + 32)/2652 = 44/2652.<br>P(B|A) = P(A∩B)/P(A) = 44/2652 × 52/12 = 44/612 = <b>11/153</b>.']]},
+
+{n:'Level 5: Probability Champion',ic:'👑',d:'10 soal HOTS kontekstual',sim:`<div class="big">👑</div><p>Misi terakhir: 10 soal HOTS dari kehidupan sehari-hari. Tidak ada simulasi, gunakan penalaranmu. Siapkan kertas coretan!</p>`,init(){},
+q:[['Di sebuah SMA, 60% siswa ikut OSIS, 50% ikut ekskul, dan 30% ikut keduanya. Peluang seorang siswa yang dipilih acak <i>tidak</i> mengikuti keduanya adalah …',['0,1','0,2','0,3','0,4'],1,'P(OSIS ∪ ekskul) = 0,6 + 0,5 − 0,3 = 0,8.<br>Komplemen: 1 − 0,8 = <b>0,2</b>.'],
+['Rina menebak 5 soal pilihan ganda, tiap soal 4 opsi. Peluang tepat 2 soal benar adalah …',['135/512','27/128','45/256','90/243'],0,'Binomial: p = 1/4, q = 3/4.<br>P = C(5,2) × (1/4)² × (3/4)³ = 10 × 1/16 × 27/64 = 270/1024 = <b>135/512</b>.'],
+['55% siswa belajar rutin. Peluang lulus 0,9 bagi yang rutin dan 0,4 bagi yang tidak. Seorang siswa lulus; peluang ia belajar rutin adalah …',['11/15','3/5','9/10','2/3'],0,'Teorema Bayes: P(R|L) = P(R)P(L|R) / [P(R)P(L|R) + P(R′)P(L|R′)].<br>= 0,55×0,9 / (0,55×0,9 + 0,45×0,4) = 0,495 / 0,675 = <b>11/15</b>.'],
+['Peluang mendapat item langka pada satu gacha adalah 3%. Jika Dimas melakukan 150 gacha, frekuensi harapan item langka adalah …',['3','4,5','5','6'],1,'Fh = P × n = 0,03 × 150 = <b>4,5</b> kali.'],
+['Tiga pemain basket melempar bola bersamaan, peluang masuk masing-masing 0,7; 0,6; dan 0,5. Peluang paling sedikit satu bola masuk adalah …',['0,94','0,90','0,85','0,97'],0,'Komplemen dari “tidak ada yang masuk”.<br>P(gagal semua) = 0,3 × 0,4 × 0,5 = 0,06.<br>P = 1 − 0,06 = <b>0,94</b>.'],
+['Dari 6 siswa IPA dan 4 siswa IPS dipilih 3 orang sebagai delegasi. Peluang terpilih paling sedikit 2 siswa IPA adalah …',['1/2','3/5','2/3','7/10'],2,'n(S) = C(10,3) = 120.<br>2 IPA + 1 IPS: C(6,2) × C(4,1) = 15 × 4 = 60. 3 IPA: C(6,3) = 20.<br>P = 80/120 = <b>2/3</b>.'],
+['PIN 4 digit disusun dari angka 0 sampai 9 tanpa pengulangan. Peluang PIN diawali angka ganjil dan diakhiri angka genap adalah …',['1/4','5/18','25/81','2/9'],1,'n(S) = 10 × 9 × 8 × 7 = 5.040.<br>Digit pertama ganjil: 5 cara. Digit terakhir genap: 5 cara. Dua digit tengah dari 8 angka tersisa: 8 × 7 = 56.<br>P = 5 × 5 × 56 / 5.040 = 1.400/5.040 = <b>5/18</b>.'],
+['Dua dadu dilempar. Diketahui jumlah mata dadu paling sedikit 10, peluang kedua dadu menunjukkan mata yang sama adalah …',['1/6','1/4','1/3','1/2'],2,'B: jumlah ≥ 10 → (4,6), (5,5), (6,4), (5,6), (6,5), (6,6), n(B) = 6.<br>A∩B: (5,5) dan (6,6), n = 2.<br>P(A|B) = 2/6 = <b>1/3</b>.'],
+['Peluang hari hujan 0,3. Saat hujan, peluang jalan macet 0,8; saat tidak hujan, 0,25. Peluang jalan macet pada suatu hari adalah …',['0,415','0,385','0,350','0,455'],0,'Peluang total: P(M) = P(H)P(M|H) + P(H′)P(M|H′).<br>= 0,3×0,8 + 0,7×0,25 = 0,24 + 0,175 = <b>0,415</b>.'],
+['Lima siswa putra dan tiga siswa putri duduk berjajar secara acak dalam satu baris. Peluang ketiga siswa putri duduk berdampingan adalah …',['1/14','3/28','1/8','5/56'],1,'n(S) = 8! = 40.320.<br>Anggap tiga putri satu blok: 6! susunan, dan di dalam blok 3! susunan → 720 × 6 = 4.320.<br>P = 4.320/40.320 = <b>3/28</b>.']]}
+];
+</script></body></html>
